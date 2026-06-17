@@ -1,6 +1,7 @@
 #include "matches.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "textrw.h"
 
 const int PTR_BYTES = sizeof(struct gnode *);
 
@@ -102,8 +103,6 @@ struct gnode *deriv(struct gnode *grammar, char c) {
 int matches(struct gnode *grammar, char *s, int i) {
     if (s[i]) {
         struct gnode *d = deriv(grammar, s[i]);
-        //showre(d, stdout, NULL);
-        //puts("");
         return matches(d, s, i + 1);
     } else {
         return hasempty(grammar);

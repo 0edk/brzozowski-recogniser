@@ -1,4 +1,6 @@
+#include <string.h>
 #include "textrw.h"
+#include "matches.h"
 
 int main(void) {
     // 0* via a CFG instead of a regexp
@@ -87,5 +89,11 @@ int main(void) {
         { .t = CHAR_CONCAT, .l = (struct gnode *)(0x61), .r = NULL },
         { .t = CONCAT, .l = ex4_3 + 13, .r = ex4_3 + 13 },
     };
-    gwrite(ex4_3, stdout);
+    struct gnode *goal = dyck;
+    gwrite(goal, stdout);
+    char test[80];
+    while (fgets(test, 80, stdin)) {
+        test[strcspn(test, "\n")] = 0;
+        printf("%d\n", matches(goal, test, 0));
+    }
 }
