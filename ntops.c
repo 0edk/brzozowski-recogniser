@@ -1,4 +1,5 @@
 #include "textrw.h"
+#include <assert.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -30,7 +31,7 @@ struct nonterminal *ntinsert(
     }
     if (i == nt->cap) {
         nt->cap *= 2;
-        nt->list = realloc(nt->list, nt->cap);
+        nt->list = realloc(nt->list, sizeof(struct nonterminal) * nt->cap);
     }
     nt->list[i].node = node;
     strcpy(nt->list[i].name, name ? name : "");

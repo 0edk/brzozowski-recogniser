@@ -53,6 +53,39 @@ int main(void) {
         { .t = CHAR_CONCAT, .l = (struct gnode *)(0x30), .r = NULL },
         { .t = CHAR_CONCAT, .l = (struct gnode *)(0x31), .r = NULL },
     };
-    puts("grammar:");
-    gwrite(balanced, stdout);
+    // Dyck language, better?
+    struct gnode dyck[7] = {
+        { .t = UNION, .l = dyck + 1, .r = dyck + 2 },
+        { .t = CHAR_CONCAT, .l = NULL, .r = NULL },
+        { .t = CONCAT, .l = dyck + 3, .r = dyck + 4 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x30), .r = NULL },
+        { .t = CONCAT, .l = dyck, .r = dyck + 5 },
+        { .t = CONCAT, .l = dyck + 6, .r = dyck },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x31), .r = NULL },
+    };
+    // alternative form of balanced
+    struct gnode ex4_3[21] = {
+        { .t = UNION, .l = ex4_3 + 1, .r = ex4_3 + 3 },
+        { .t = CONCAT, .l = ex4_3 + 2, .r = ex4_3 + 13 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x61), .r = NULL },
+        { .t = CONCAT, .l = ex4_3 + 4, .r = ex4_3 + 5 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x62), .r = NULL },
+        { .t = UNION, .l = ex4_3 + 6, .r = ex4_3 + 10 },
+        { .t = CONCAT, .l = ex4_3 + 7, .r = ex4_3 + 8 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x61), .r = NULL },
+        { .t = UNION, .l = ex4_3 + 9, .r = ex4_3 },
+        { .t = CHAR_CONCAT, .l = NULL, .r = NULL },
+        { .t = CONCAT, .l = ex4_3 + 11, .r = ex4_3 + 12 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x62), .r = NULL },
+        { .t = CONCAT, .l = ex4_3 + 5, .r = ex4_3 + 5 },
+        { .t = UNION, .l = ex4_3 + 14, .r = ex4_3 + 18 },
+        { .t = CONCAT, .l = ex4_3 + 15, .r = ex4_3 + 16 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x62), .r = NULL },
+        { .t = UNION, .l = ex4_3 + 17, .r = ex4_3 },
+        { .t = CHAR_CONCAT, .l = NULL, .r = NULL },
+        { .t = CONCAT, .l = ex4_3 + 19, .r = ex4_3 + 20 },
+        { .t = CHAR_CONCAT, .l = (struct gnode *)(0x61), .r = NULL },
+        { .t = CONCAT, .l = ex4_3 + 13, .r = ex4_3 + 13 },
+    };
+    gwrite(ex4_3, stdout);
 }
