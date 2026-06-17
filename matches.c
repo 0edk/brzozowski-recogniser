@@ -59,7 +59,7 @@ struct gnode *deriv(struct gnode *grammar, char c) {
         r = (unsigned long)(grammar->r);
         if ((l & 0xFF) == c) {
             out->t = CHAR_CONCAT;
-            out->l = (struct renode *)(
+            out->l = (struct gnode *)(
                 l >> 8 | (r & 0xFF) << ((PTR_BYTES - 1) * 8)
             );
             out->r = (struct gnode *)(r >> 8);
